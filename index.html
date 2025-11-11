@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Update</title>
+
+  <link rel="stylesheet" href="./style.css">
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+  />
+</head>
+
+<body>
+  <div class="container">
+    <h1 class="h">Weather Details</h1>
+
+    <div class="search-box">
+      <input type="text" id="in" placeholder="Enter a district..." />
+      <button id="bt" onclick="app()">Search</button>
+    </div>
+
+    <div class="clock-container">
+      <h1 id="time">--:--:--</h1>
+      <p id="date"></p>
+    </div>
+  </div>
+
+  <video autoplay muted loop class="bg-video">
+    <source src="./earth.mp4" type="video/mp4" />
+  </video>
+
+  <div id="out"></div>
+
+  <script>
+    /* CLOCK FUNCTION */
+    function updateClock() {
+      let now = new Date();
+      let time = now.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true,
+      });
+      document.getElementById("time").textContent = time;
+
+      let options = {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      };
+      document.getElementById("date").textContent =
+        now.toLocaleDateString("en-IN", options);
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    /* WEATHER FETCH FUNCTION */
+    const app = async () => {
+      let district = document.getElementById("in").value.trim();
+      if (!district) {
+        document.getElementById("out").innerHTML =
+          "<h4 style='color:red;text-align:center;'>⚠️ Please enter a district name!</h4>";
+        return;
+      }
+
+      try {
+        let result = await fetch(
+          `https://api.openweathermap.org/data/2.5/weather?q=${district}&appid=5b4bee0ba241d092159faf007e166080`
+        );
+        let res = await result.json();
+
+        if (res.cod !== 200) {
+          document.getElementById("out").innerHTML = `<h4 style="color:red;">City not found!</h4>`;
+          return;
+        }
+
+        document.getElementById("out").innerHTML = `
+          <h4>Weather in ${res.name}</h4>
+          <ul class="list-unstyled">
+            <li><i class="fa-solid fa-temperature-half"></i> Temperature : 🌡️ ${Math.floor(
+              res.main.temp - 273.15
+            )}°C</li>
+            <li>Humidity : 💧 ${res.main.humidity}</li>
+            <li>Pressure : 💢 ${(res.main.pressure * 0.75006).toFixed(0)} mmHg</li>
+            <li>Wind : 💨 ${res.wind.speed}</li>
+            <li>Coordinates : 📌 Lat: ${res.coord.lat}, Lon: ${res.coord.lon}</li>
+          </ul>`;
+      } catch (error) {
+        document.getElementById("out").innerHTML = `<h4 style="color:red;">Network Error! Try again later.</h4>`;
+        console.error(error);
+      }
+    };
+  </script>
+</body>
+</html>

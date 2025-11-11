@@ -1,0 +1,161 @@
+* {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      overflow-x: hidden;
+    }
+
+ .bg-video {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: contain; 
+  object-position: center center;
+  z-index: -5;
+  background-color: black;
+}
+    .container {
+      color: #333;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      max-width: 500px;
+      margin: 100px auto;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 1);
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(5px);
+    }
+
+    .h {
+      font-size: 45px;
+      color: #ffffff;
+      font-weight: bold;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #007bff;
+      border-radius: 30px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 5px;
+      overflow: hidden;
+      background: #f9f9f9;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      padding: 10px;
+      flex: 1;
+      border-radius: 30px 0 0 30px;
+      font-size: 1rem;
+    }
+
+    #bt {
+      background-color: #0dd51b;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 0 30px 30px 0;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    #bt:hover {
+      background-color: #11bff9;
+    }
+
+    /* ===== CLOCK  STYLING ===== */
+    .clock-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 20px;
+      padding: 25px;
+      margin-top: 30px;
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+    }
+
+    #time {
+      font-size: 48px;
+      font-weight: bold;
+      color: #f1f8f7;
+      text-shadow: 0 0 20px #5a6a67, 0 0 40px #00ffcc;
+      margin-bottom: 10px;
+    }
+
+    #date {
+      font-size: 18px;
+      color: #e8f6f5;
+      font-weight: 500;
+    }
+
+    /* Weather Output */
+    #out {
+      color: #fff;
+      width: 800px;
+      max-width: 95%;
+      height: auto;
+      margin: 80px auto;
+      padding: 30px;
+      text-align: left;
+      /* background: rgba(0, 0, 0, 0.35); */
+      background: #0a0afc;
+      border-radius: 15px;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    #out h4 {
+      text-align: center;
+      color: rgb(83, 255, 52);
+      font-weight: bold;
+      font-size: 30px;
+      margin-bottom: 20px;
+      text-decoration: underline;
+    }
+
+    #out li {
+      font-weight: bold;
+      font-size: 20px;
+      color: yellow;
+      line-height: 1.8;
+    }
+
+   
+    @media (max-width: 576px) {
+      .h {
+        font-size: 32px;
+      }
+      #time {
+        font-size: 32px;
+      }
+      #date {
+        font-size: 14px;
+      }
+      #bt {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+      }
+      .clock-container {
+        padding: 15px;
+      }
+    }
